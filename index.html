@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>觅点 Agent · AI 产品经理面试系统化备战</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8faff;
+      --text: #182033;
+      --muted: #616b80;
+      --border: #e3e8f2;
+      --primary: #335cff;
+      --primary-hover: #2448db;
+      --primary-soft: #eef2ff;
+      --p0: #dc2626;
+      --p0-bg: #fef2f2;
+      --p1: #d97706;
+      --p1-bg: #fffbeb;
+      --p2: #059669;
+      --p2-bg: #ecfdf5;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(24, 32, 51, 0.05);
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+    }
+
+    body.dark {
+      --bg: #0c1220;
+      --surface: #131c2e;
+      --surface-soft: #182338;
+      --text: #eef2ff;
+      --muted: #98a6c2;
+      --border: #24324d;
+      --primary: #6384ff;
+      --primary-hover: #7c97ff;
+      --primary-soft: rgba(99, 132, 255, 0.14);
+      --p0: #f87171;
+      --p0-bg: rgba(248, 113, 113, 0.14);
+      --p1: #fbbf24;
+      --p1-bg: rgba(251, 191, 36, 0.14);
+      --p2: #34d399;
+      --p2-bg: rgba(52, 211, 153, 0.14);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      --code-bg: #070b14;
+      --code-text: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    /* Header */
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-group h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-group p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 220px;
+      padding: 7px 12px 7px 32px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, width 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      width: 260px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn.sm { padding: 4px 10px; font-size: 12px; }
+
+    /* Progress strip */
+    .progress-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      min-width: 160px;
+      height: 8px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #335cff, #10b981);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Panels */
+    .panel { display: none; padding-top: 24px; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--text); }
+    .stat-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .pill.p0 { background: var(--p0-bg); color: var(--p0); }
+    .pill.p1 { background: var(--p1-bg); color: var(--p1); }
+    .pill.p2 { background: var(--p2-bg); color: var(--p2); }
+    .pill.primary { background: var(--primary-soft); color: var(--primary); }
+    .pill.muted { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 12px;
+      background: var(--surface-soft);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-soft); }
+
+    /* Energy Bars */
+    .energy-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .energy-label { width: 190px; flex-shrink: 0; font-weight: 500; }
+    .energy-track {
+      flex: 1;
+      height: 12px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .energy-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+    .energy-pct { width: 42px; text-align: right; font-weight: 700; }
+
+    /* Study sequence */
+    .step-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      font-size: 13px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Filter row */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Module Accordion */
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .module-head {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .module-head:hover { background: var(--surface-soft); }
+    .module-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .module-id {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .module-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .module-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .module-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .module-card.open .module-body { display: block; }
+    .chevron { transition: transform 0.2s; font-size: 12px; color: var(--muted); }
+    .module-card.open .chevron { transform: rotate(180deg); }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 18px 0 8px;
+    }
+
+    .concept-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .concept-check input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .concept-done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .callout {
+      border-left: 3.5px solid var(--primary);
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13px;
+      margin: 12px 0;
+    }
+    .callout.warn { border-left-color: var(--p1); background: var(--p1-bg); }
+    .callout.danger { border-left-color: var(--p0); background: var(--p0-bg); }
+
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.55;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin: 10px 0;
+    }
+
+    /* 3-layer follow-ups */
+    .qa-chain {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .qa-layer {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: var(--surface-soft);
+    }
+    .qa-layer-head {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .qa-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .qa-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      padding-left: 52px;
+    }
+
+    /* Architecture SVG */
+    .arch-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .flow-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .flow-node {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+      min-width: 150px;
+    }
+    .flow-node:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .flow-node.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(51, 92, 255, 0.25);
+    }
+    .flow-node.branch {
+      border-style: dashed;
+    }
+    .flow-node small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+    .flow-arrow {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1;
+      user-select: none;
+    }
+    .detail-box {
+      position: sticky;
+      top: 150px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .detail-row {
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .detail-row strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    /* Lab widgets */
+    .bar-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bar-inline-track {
+      width: 90px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .bar-inline-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+    }
+    .bar-inline-fill.fast { background: #10b981; }
+    .bar-inline-fill.slow { background: #f59e0b; }
+
+    .slider-group { margin-bottom: 12px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .slider-head span:last-child { font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+    .tvl-grid {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .tvl-btn-group { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .tvl-btn {
+      border: none;
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tvl-btn.active.true { background: #16a34a; color: #fff; }
+    .tvl-btn.active.unknown { background: #d97706; color: #fff; }
+    .tvl-btn.active.false { background: #dc2626; color: #fff; }
+
+    .tvl-result {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .tvl-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface-soft);
+    }
+    .tvl-box .val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    /* Risk cards */
+    .risk-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .risk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .risk-col {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .risk-col strong {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* Mock Interview */
+    .mock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .mock-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mock-q {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .rating-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .rate-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rate-btn.active.bad { background: var(--p0-bg); border-color: var(--p0); color: var(--p0); }
+    .rate-btn.active.mid { background: var(--p1-bg); border-color: var(--p1); color: var(--p1); }
+    .rate-btn.active.good { background: var(--p2-bg); border-color: var(--p2); color: var(--p2); }
+
+    textarea.draft-area {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      resize: vertical;
+      min-height: 68px;
+      display: none;
+    }
+    textarea.draft-area.open { display: block; }
+
+    .random-banner {
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3, .grid-4, .step-list, .arch-layout, .risk-grid {
+        grid-template-columns: 1fr;
+      }
+      .detail-box { position: static; }
+      .search-box input { width: 160px; }
+      .search-box input:focus { width: 200px; }
+      .energy-label { width: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="topbar">
+        <div class="brand-group">
+          <h1>🧭 觅点 Agent · AI 产品经理面试备战站</h1>
+          <p>基于 <code>poi-semantic-agent</code> 真实源码、v0.6 评测报告与 v0.7.0 迭代记录 ｜ 目标：承受连续三层技术追问</p>
+        </div>
+        <div class="top-actions">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="globalSearch" placeholder="搜概念 / 模块 / 面试题..." />
+          </div>
+          <button class="btn sm" id="themeToggle" title="切换深浅色">🌙 深色</button>
+          <button class="btn sm" id="resetProgress" title="重置本地勾选记录">↺ 重置</button>
+        </div>
+      </div>
+
+      <div class="progress-strip">
+        <span id="statConcepts">概念掌握：0 / 0</span>
+        <span id="statQuestions">模拟题稳了：0 / 55</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="overallBar"></div>
+        </div>
+        <span id="overallPct" style="font-weight:700;color:var(--primary)">0%</span>
+      </div>
+
+      <nav class="tabs" id="mainTabs">
+        <button class="tab active" data-tab="overview">总览与学习路径</button>
+        <button class="tab" data-tab="architecture">系统架构图</button>
+        <button class="tab" data-tab="modules">12大核心模块</button>
+        <button class="tab" data-tab="lab">评测与成本实验室</button>
+        <button class="tab" data-tab="risks">7大简历风险</button>
+        <button class="tab" data-tab="mock">三轮模拟面试</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section class="panel active" id="panel-overview">
+      <div class="grid-4" style="margin-bottom:16px">
+        <div class="stat-card">
+          <div class="stat-label">总学习模块</div>
+          <div class="stat-val">12 个</div>
+          <div class="stat-note">10 个 P0 · 1 个 P1 · 1 个 P2</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">建议有效学时</div>
+          <div class="stat-val">20.5 h</div>
+          <div class="stat-note">2 天冲刺优先攻克前 10 个</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">模拟面试题库</div>
+          <div class="stat-val">55 题</div>
+          <div class="stat-note">业务 / 技术 / 高管三轮</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">待排雷简历风险</div>
+          <div class="stat-val" style="color:var(--p0)">7 处</div>
+          <div class="stat-note">5 个高风险 · 2 个中风险</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">项目定位一句话（先统一认知）</div>
+            <div class="card-subtitle">面试官问到核心定义时，既不贬低项目，也不过度包装</div>
+          </div>
+          <span class="pill primary">核心话术</span>
+        </div>
+        <div class="callout" style="font-size:14px;margin:0">
+          觅点 Agent 更准确的技术描述是：<strong>一个基于 LLM 语义解析、确定性检索工作流和有限多轮交互的任务型 POI 搜索助手。</strong><br/>
+          它把“自然语言 → 结构化语义 → 字段校验 → 高德 API 参数映射 → 候选标准化与去重 → 三值硬条件核验 → 软偏好排序”拆成清晰流水线，避免让大模型直接编造餐厅或替代事实核验。
+        </div>
+        <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px">
+          <a class="btn sm" href="https://github.com/weionly427-gif/poi-semantic-agent" target="_blank" rel="noopener">↗ 项目源码仓库</a>
+          <a class="btn sm" href="https://github.com/weionly427-gif/poi-semantic-agent/blob/main/doubao/benchmark/reports/20261211-225926/evaluation-summary.md" target="_blank" rel="noopener">↗ 五款模型原始评测报告</a>
+          <a class="btn sm" href="https://github.com/weionly427-gif/poi-semantic-agent/blob/main/doubao/src/agent.doubao.mjs" target="_blank" rel="noopener">↗ LLM 调用与校验代码</a>
+          <a class="btn sm" href="https://github.com/weionly427-gif/poi-semantic-agent/blob/main/src/home-search.mjs" target="_blank" rel="noopener">↗ 高德地图检索代码</a>
+          <a class="btn sm" href="https://github.com/weionly427-gif/poi-semantic-agent/blob/main/RELEASE-v0.7.0.md" target="_blank" rel="noopener">↗ v0.7.0 版本说明</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">精力分配建议</div>
+              <div class="card-subtitle">优先投入回报最高、最容易被追问到底的部分</div>
+            </div>
+          </div>
+          <div class="energy-row">
+            <span class="energy-label">模型评测、选型与成本</span>
+            <div class="energy-track"><div class="energy-fill" style="width:100%"></div></div>
+            <span class="energy-pct">30%</span>
+          </div>
+          <div class="energy-row">
+            <span class="energy-label">Agent 架构、JSON、API</span>
+            <div class="energy-track"><div class="energy-fill" style="width:83%"></div></div>
+            <span class="energy-pct">25%</span>
+          </div>
+          <div class="energy-row">
+            <span class="energy-label">POI 搜索、过滤、排序</span>
+            <div class="energy-track"><div class="energy-fill" style="width:67%"></div></div>
+            <span class="energy-pct">20%</span>
+          </div>
+          <div class="energy-row">
+            <span class="energy-label">Prompt、多轮与异常</span>
+            <div class="energy-track"><div class="energy-fill" style="width:50%"></div></div>
+            <span class="energy-pct">15%</span>
+          </div>
+          <div class="energy-row">
+            <span class="energy-label">商业价值与技术拓展</span>
+            <div class="energy-track"><div class="energy-fill" style="width:33%"></div></div>
+            <span class="energy-pct">10%</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">L1–L5 掌握标准（以 Prompt Caching 为例）</div>
+              <div class="card-subtitle">P0 概念至少达到 L4，核心项目决策达到 L5</div>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>层级</th><th>考核要求</th></tr></thead>
+            <tbody>
+              <tr><td><strong>L1 是什么</strong></td><td>解释提示词缓存的定义</td></tr>
+              <tr><td><strong>L2 为什么</strong></td><td>解释为什么能降低重复计算成本</td></tr>
+              <tr><td><strong>L3 怎么做</strong></td><td>解释固定前缀、动态输入和缓存命中</td></tr>
+              <tr><td><strong>L4 如何验证</strong></td><td>解释缓存命中率、成本和延迟指标</td></tr>
+              <tr><td><strong>L5 如何决策</strong></td><td>判断何时缓存、何时压缩 Prompt 或换模型</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">推荐的 10 步学习顺序</div>
+            <div class="card-subtitle">从具体业务案例入手，把工程项目彻底转化为自己的产品决策能力</div>
+          </div>
+        </div>
+        <div class="step-list" id="studySteps"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">12 个模块总表</div>
+            <div class="card-subtitle">点击任意一行直接跳转到对应模块详情</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <span class="pill p0">🔴 P0 必须脱稿</span>
+            <span class="pill p1">🟠 P1 深入原理</span>
+            <span class="pill p2">🟢 P2 进阶储备</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>编号</th><th>模块内容</th><th>优先级</th><th>建议时间</th><th>已掌握概念</th><th>操作</th></tr>
+            </thead>
+            <tbody id="overviewModuleTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ARCHITECTURE ==================== -->
+    <section class="panel" id="panel-architecture">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">在线模式完整数据流（点击任意节点查看详情）</div>
+            <div class="card-subtitle">公开网页 Demo 使用的是本地规则和模拟数据；下图是你的在线真实主链路</div>
+          </div>
+          <span class="pill primary">白纸手绘必考</span>
+        </div>
+
+        <div class="arch-layout">
+          <div class="flow-nodes" id="archFlow"></div>
+          <div class="detail-box" id="archDetail"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:8px">你之前的理解</div>
+          <div class="callout warn" style="margin:0">
+            “用户说完，DeepSeek LLM 根据我的 rule 拆解为 JSON 文档，生成 src 发送给高德，高德查询 POI 并返回前端。”
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-top:10px">
+            已经抓住了主干，但建议把口头上的 <strong>src</strong> 改成 <strong>API 请求参数 / HTTP 请求</strong>，并补齐中间的校验、映射与确定性核验环节。
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:8px">面试标准 6 步表述</div>
+          <ol style="font-size:13.5px;padding-left:18px;display:flex;flex-direction:column;gap:4px">
+            <li>LLM 根据规则将自然语言生成<strong>结构化语义 JSON</strong>。</li>
+            <li>后端<strong>校验 JSON</strong> 是否符合协议与语义规则（失败反馈重试一次）。</li>
+            <li>后端将语义字段<strong>转换为高德 API 请求参数</strong>。</li>
+            <li>高德检索并返回<strong>候选地点（POI）</strong>。</li>
+            <li>程序完成<strong>字段标准化、去重、三值硬条件核验与软偏好排序</strong>。</li>
+            <li>前端<strong>展示推荐/待核验结果</strong>，并承接短指令追问与选择。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 12 MODULES ==================== -->
+    <section class="panel" id="panel-modules">
+      <div class="filter-bar">
+        <span style="font-size:12px;color:var(--muted);font-weight:600">筛选：</span>
+        <button class="chip active" data-mfilter="all">全部 12 模块</button>
+        <button class="chip" data-mfilter="P0">🔴 P0 必学 (10)</button>
+        <button class="chip" data-mfilter="P1">🟠 P1 深入 (1)</button>
+        <button class="chip" data-mfilter="P2">🟢 P2 进阶 (1)</button>
+        <span style="flex:1"></span>
+        <button class="btn sm" id="expandAllBtn">展开全部</button>
+        <button class="btn sm" id="collapseAllBtn">收起全部</button>
+      </div>
+      <div id="modulesContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 4: BENCHMARK & COST LAB ==================== -->
+    <section class="panel" id="panel-lab">
+      <!-- Benchmark -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">五款大模型原始评测对比（v0.6 语义解析快照）</div>
+            <div class="card-subtitle">100 条独立测试用例 × 5 个模型 = 500 组结果 ｜ 严格通过率要求首次原始输出与最终结果均满足断言</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn sm" id="sortPass">按通过率排序</button>
+            <button class="btn sm" id="sortP50">按 P50 排序</button>
+            <button class="btn sm" id="sortP95">按 P95 排序</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>模型</th><th>思考模式</th><th>严格通过率</th><th>P50 耗时</th><th>P95 耗时</th><th>选型点评</th></tr>
+            </thead>
+            <tbody id="benchBody"></tbody>
+          </table>
+        </div>
+        <div class="callout warn" style="margin-top:14px">
+          <strong>版本号注意：</strong>当前 GitHub 为 <strong>v0.7.0</strong>，但上表来自 <strong>v0.6</strong> 固定快照。新版已优化提示词与评分器并增加 <strong>28 项离线自动化测试</strong>，尚未重跑付费模型全量复测——面试主动说明这一点反而体现评测版本管理意识！
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:10px">必防的 5 大评测漏洞</div>
+          <div id="benchFlaws" style="display:flex;flex-direction:column;gap:8px;font-size:13px"></div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:10px">DeepSeek 97% 的 3 条真实失败案例</div>
+          <table>
+            <thead><tr><th>失败用例</th><th>原因</th><th>类型</th></tr></thead>
+            <tbody>
+              <tr><td><strong>天安门附近找药店</strong></td><td>HTTP 451</td><td><span class="pill p1">API 请求异常</span></td></tr>
+              <tr><td><strong>附近找家杂货店</strong></td><td>未映射为预期便利店类别</td><td><span class="pill primary">品类映射</span></td></tr>
+              <tr><td><strong>再近一点</strong></td><td>未正确输出距离偏好</td><td><span class="pill p0">上下文/偏好</span></td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:10px">
+            💡 加分洞察：“杂货店”是否等于“便利店”本身就值得讨论，可以主动提出<strong>反向审查标准答案（Ground Truth）的合理性</strong>。
+          </p>
+        </div>
+      </div>
+
+      <!-- Cost Calculator -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Token 成本与 Prompt Caching 降本模拟器</div>
+            <div class="card-subtitle">复算单次 / 千次 / 日度 / 月度费用，验证“缓存降本 50%–70%”的前提假设</div>
+          </div>
+          <button class="btn sm" id="resetCost">恢复项目基准参数</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="slider-group">
+              <div class="slider-head"><span>输入 Token（含固定 Prompt）</span><span id="vInTok">6,600</span></div>
+              <input type="range" id="inTok" min="500" max="12000" step="100" value="6600" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-head"><span>输出 Token（平均）</span><span id="vOutTok">106</span></div>
+              <input type="range" id="outTok" min="50" max="1000" step="10" value="106" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-head"><span>输入单价（元 / 百万 Token）</span><span id="vInPrice">2.00 元</span></div>
+              <input type="range" id="inPrice" min="0.2" max="10" step="0.1" value="2" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-head"><span>输出单价（元 / 百万 Token）</span><span id="vOutPrice">6.00 元</span></div>
+              <input type="range" id="outPrice" min="0.5" max="20" step="0.5" value="6" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-head"><span>假设缓存命中率</span><span id="vHitRate">80%</span></div>
+              <input type="range" id="hitRate" min="0" max="98" step="2" value="80" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-head"><span>缓存命中部分价格折扣（占原输入价）</span><span id="vCacheDisc">20%</span></div>
+              <input type="range" id="cacheDisc" min="10" max="100" step="5" value="20" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-head"><span>日调用量</span><span id="vDaily">10 万次</span></div>
+              <input type="range" id="dailyCalls" min="1000" max="1000000" step="1000" value="100000" />
+            </div>
+          </div>
+          <div>
+            <div class="grid-2" style="gap:10px;margin-bottom:12px">
+              <div class="stat-card">
+                <div class="stat-label">无缓存千次成本</div>
+                <div class="stat-val" id="c1kBase">¥13.84</div>
+                <div class="stat-note" id="cBaseShare">输入占比：95.4%</div>
+              </div>
+              <div class="stat-card" style="border-color:var(--primary)">
+                <div class="stat-label">缓存后千次成本</div>
+                <div class="stat-val" style="color:var(--primary)" id="c1kCache">¥5.39</div>
+                <div class="stat-note" id="cSavePct" style="color:var(--p2);font-weight:700">降本率：61.0%</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">无缓存月成本（30天）</div>
+                <div class="stat-val" id="cMonthBase">¥41,508</div>
+                <div class="stat-note" id="cDayBase">日均 ¥1,384</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">缓存后月成本（30天）</div>
+                <div class="stat-val" id="cMonthCache">¥16,178</div>
+                <div class="stat-note" id="cMonthSave" style="color:var(--p2);font-weight:700">月省 ¥25,330</div>
+              </div>
+            </div>
+            <div class="callout" style="margin:0;font-size:12.5px">
+              <strong>参考简历估算基准（13.8 元 / 千次）：</strong><br/>
+              1 万次/日 ≈ ¥138/日（¥4,140/月）｜ 10 万次/日 ≈ ¥1,380/日（¥41,400/月）｜ 100 万次/日 ≈ ¥13,800/日（¥414,000/月）。<br/>
+              <span style="color:var(--muted)">* 仅含模型调用费；简历写的 97.2% 成本占比与 50%–70% 预计降本，需准备具体供应商单价与缓存折扣审计表。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three-valued logic -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">三值逻辑（Three-valued Logic）交互模拟器</div>
+            <div class="card-subtitle">高德未提供停车位或人均字段时，不能直接武断成“有”或“无”——必须保留“未知”状态</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="tvl-grid">
+              <div>
+                <div style="font-size:12px;font-weight:700;margin-bottom:4px">条件 A（如：人均 ≤ 100）</div>
+                <div class="tvl-btn-group" data-tvl="a">
+                  <button class="tvl-btn active true" data-val="true">真</button>
+                  <button class="tvl-btn" data-val="unknown">未知</button>
+                  <button class="tvl-btn" data-val="false">假</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:700;margin-bottom:4px">条件 B（如：有停车位）</div>
+                <div class="tvl-btn-group" data-tvl="b">
+                  <button class="tvl-btn" data-val="true">真</button>
+                  <button class="tvl-btn active unknown" data-val="unknown">未知</button>
+                  <button class="tvl-btn" data-val="false">假</button>
+                </div>
+              </div>
+            </div>
+            <div class="tvl-result">
+              <div class="tvl-box">
+                <div style="font-size:12px;color:var(--muted)">A <strong>AND</strong> B 结果</div>
+                <div class="val" id="tvlAnd">未知</div>
+              </div>
+              <div class="tvl-box">
+                <div style="font-size:12px;color:var(--muted)">A <strong>OR</strong> B 结果</div>
+                <div class="val" id="tvlOr">真</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <table>
+              <thead><tr><th>餐厅</th><th>人均（要求≤100）</th><th>停车信息</th><th>核验结果</th></tr></thead>
+              <tbody>
+                <tr><td>A</td><td>80 元</td><td>有</td><td><span class="pill p2">满足</span></td></tr>
+                <tr><td>B</td><td>120 元</td><td>有</td><td><span class="pill p0">不满足</span></td></tr>
+                <tr><td>C</td><td>90 元</td><td>未提供</td><td><span class="pill p1">未知</span></td></tr>
+                <tr><td>D</td><td>70 元</td><td>无</td><td><span class="pill p0">不满足</span></td></tr>
+                <tr><td>E</td><td>未提供</td><td>有</td><td><span class="pill p1">未知</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 7 RISKS ==================== -->
+    <section class="panel" id="panel-risks">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">最需要注意的 7 个简历风险</div>
+            <div class="card-subtitle">提前把“容易被拆穿的夸大表述”替换为“经得起源码核查的专业表述”</div>
+          </div>
+          <span class="pill p0">面试前必背</span>
+        </div>
+        <div class="callout warn" style="margin:0">
+          <strong>额外高频漏项（v0.6 vs v0.7.0）：</strong>你当前 GitHub 是 v0.7.0，但简历的 97% 与 P95 1.64s 来自 v0.6 快照。建议主动说：“<em>在上一轮固定版本的 100 条语义测试集上，DeepSeek 严格通过率达到 97%。后续我根据失败案例优化了规则与评分器，并增加了 28 项离线自动化测试，目前新版本还需要完成全量模型复测。</em>”
+        </div>
+      </div>
+      <div id="risksContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 6: MOCK INTERVIEW ==================== -->
+    <section class="panel" id="panel-mock">
+      <div class="random-banner">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <span class="pill primary" id="randRound">🎲 随机抽题练习</span>
+            <div id="randQuestion" style="font-size:17px;font-weight:700;margin-top:8px">点击右侧按钮，随机抽取一道未掌握的面试追问</div>
+          </div>
+          <button class="btn primary" id="drawBtn">抽取一题</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <span style="font-size:12px;color:var(--muted);font-weight:600">面试轮次：</span>
+        <button class="chip active" data-rfilter="all">全部 55 题</button>
+        <button class="chip" data-rfilter="r1">第一轮：AI 产品经理 (15)</button>
+        <button class="chip" data-rfilter="r2">第二轮：技术/算法负责人 (25)</button>
+        <button class="chip" data-rfilter="r3">第三轮：业务/高管 (15)</button>
+        <button class="chip" data-rfilter="todo">只看未稳</button>
+      </div>
+
+      <div id="mockContainer"></div>
+    </section>
+
+    <footer>
+      觅点 Agent AI 产品经理面试备战站 ｜ 所有勾选进度与回答草稿均自动保存在当前浏览器 <code>localStorage</code> 中，刷新不丢失。
+    </footer>
+  </main>
+
+  <script>
+    // ==================== DATA ====================
+    const STUDY_STEPS = [
+      "用户的一句话如何变成 JSON",
+      "JSON 如何变成高德 API 请求",
+      "高德返回的餐厅如何核验",
+      "如何过滤、排序与放宽条件",
+      "如何处理多轮对话",
+      "如何设计 Prompt 并减少错误",
+      "如何构建 100 条评测用例",
+      "如何选择模型和计算成本",
+      "如何设计上线指标与商业价值",
+      "三轮模拟面试"
+    ];
+
+    const ARCH_NODES = [
+      {
+        id: "input",
+        title: "用户输入自然语言",
+        sub: "例：3公里内人均100元有停车位的川菜馆",
+        branch: false,
+        input: "用户自由文本（后续可接车机 ASR 转写文本）",
+        output: "原始 query 字符串",
+        owner: "前端 / 交互层",
+        why: "传统筛选表单难以一次表达复合约束与软偏好。",
+        followup: "如果是短指令（如“便宜点”“第二家”），会先分流到前端短指令状态更新逻辑。"
+      },
+      {
+        id: "short_check",
+        title: "是否为已有任务的短指令？",
+        sub: "网页有限多轮分流",
+        branch: true,
+        input: "用户输入 + 当前前端保存的 activeTask 状态",
+        output: "命中则走本地状态更新；否则进入在线 LLM 解析",
+        owner: "前端 Router / 确定性规则",
+        why: "简单修改（换序、选第二家、微调条件）无需每次重跑大模型，降低延迟与成本。",
+        followup: "用户说“换成咖啡馆”时，人均100元和停车条件是否继承？需要明确产品继承策略。"
+      },
+      {
+        id: "prompt",
+        title: "组装 Prompt 和用户输入",
+        sub: "System Prompt 约 6,600 Token",
+        branch: false,
+        input: "角色定义 + 意图定义 + 品类字典 + 字段协议 + 规则 + 示例 + 用户文本",
+        output: "符合 OpenAI 兼容协议的 messages 请求体",
+        owner: "后端 Orchestrator",
+        why: "显式约束输出格式、品类映射与硬软条件边界，减少自由发挥和越界幻觉。",
+        followup: "如果删掉一半 Prompt，必须通过消融实验（Ablation Study）证明准确率变化。"
+      },
+      {
+        id: "llm",
+        title: "硅基流动调用 DeepSeek",
+        sub: "temp=0 · max_tokens=1500 · thinking=false",
+        branch: false,
+        input: "HTTP POST + API Key + response_format: json_object",
+        output: "候选 JSON 字符串",
+        owner: "第三方 LLM 服务（DeepSeek V4.1 Flash）",
+        why: "JSON Mode + 低随机性提升结构化解析稳定性，关闭思考模式把 P50 压到 1.04s。",
+        followup: "temperature=0 能保证每次输出完全一致吗？不能，受并发批处理、浮点精度等影响。"
+      },
+      {
+        id: "validate",
+        title: "字段与语义规则校验",
+        sub: "失败反馈错误并重试一次",
+        branch: false,
+        input: "模型原始 JSON 字符串",
+        output: "合法结构化语义对象，或校验错误列表（触发 1 次重试 / 异常提示）",
+        owner: "后端 Schema / 规则校验器",
+        why: "JSON 合法 ≠ 符合协议 ≠ 语义正确。必须由程序拦截枚举越界、类型错误和条件冲突。",
+        followup: "重试仍失败时怎么兜底？给用户清晰异常提示，避免把脏数据传给地图接口。"
+      },
+      {
+        id: "clarify",
+        title: "是否需要澄清？",
+        sub: "缺失关键槽位 / 明显歧义",
+        branch: true,
+        input: "校验通过的语义对象",
+        output: "如需澄清则向用户追问；否则进入参数转换",
+        owner: "后端对话策略（dialogue-policy）",
+        why: "避免模型在信息不足时瞎猜意图或搜出完全不相关的结果。",
+        followup: "追问率过高会增加驾驶认知负担，需要衡量澄清追问比例与首轮成功率。"
+      },
+      {
+        id: "map_param",
+        title: "转换为高德 API 参数",
+        sub: "程序参数映射（非原生 Tool Calling）",
+        branch: false,
+        input: "标准化语义对象（category / keyword / radius / location 等）",
+        output: "高德 REST API HTTP 查询参数",
+        owner: "后端参数映射层",
+        why: "将语义协议与外部地图接口解耦；未来替换高德或接入美团/点评时无需大改 Prompt。",
+        followup: "为什么不用原生 Function Calling？当前链路固定、高可控，程序映射更稳定可测。"
+      },
+      {
+        id: "amap",
+        title: "高德检索 POI 候选",
+        sub: "最多 4 品类 × 3 页 × 25 条 = 300 条",
+        branch: false,
+        input: "构造好的 HTTP 请求（默认 3km，显式最大 50km）",
+        output: "原始 POI JSON 候选列表",
+        owner: "高德开放平台 Web 服务 API",
+        why: "实时位置、距离、基础营业信息必须依赖权威地图服务作为 Source of Truth。",
+        followup: "若同时接入“沿途不绕路”，不能对 300 家逐一调路线规划，需要先粗筛截断再批量算路。"
+      },
+      {
+        id: "verify",
+        title: "标准化、去重与三值核验",
+        sub: "满足 / 未知 / 明确不满足",
+        branch: false,
+        input: "原始 POI 候选 + 用户硬条件",
+        output: "三组分层结果：满足条件 / 信息未知（单独展示）/ 明确排除",
+        owner: "后端确定性核验引擎",
+        why: "地图缺失停车或人均字段时，绝不能把“未知”当成“有”或“无”，有效避免事实幻觉。",
+        followup: "如果 90% 餐厅缺少停车字段，产品上需结合未知区提示、用户确认和补充数据源。"
+      },
+      {
+        id: "rank",
+        title: "软偏好加权排序",
+        sub: "权重：距离 4 · 价格 3 · 评分 2 · 原序 1",
+        branch: false,
+        input: "通过核验（及待核验）的候选 POI",
+        output: "Top-K 排序推荐结果",
+        owner: "后端 Ranking 模块",
+        why: "将硬性约束（筛掉不合格）与软偏好（决定谁排前面）分离，提升决策效率。",
+        followup: "权重 4:3:2:1 属于初始产品假设，上线后需用点击率、导航转化率做离线/在线调优。"
+      },
+      {
+        id: "display",
+        title: "前端展示并承接交互",
+        sub: "推荐结果 + 待核验区 + 地点详情",
+        branch: false,
+        input: "最终结果列表与状态元数据",
+        output: "可视化卡片列表、选择地点 / 继续修改搜索条件",
+        owner: "前端界面层",
+        why: "清晰区分“已核验满足”与“待核验信息”，建立用户对 AI 推荐结果的信任边界。",
+        followup: "车机行驶态需进一步简化展示条数并结合 TTS 播报，降低主驾分心。"
+      }
+    ];
+
+    const MODULES = [
+      {
+        id: "01",
+        title: "Agent 架构与基本原理",
+        priority: "P0",
+        time: "1.5h",
+        concepts: [
+          ["LLM", "大语言模型能够解决什么问题（非结构化语义理解、生成、泛化）"],
+          ["AI Agent", "智能体的定义与组成（感知、规划/推理、工具、记忆、行动）"],
+          ["Workflow", "步骤由程序预先写死的固定工作流"],
+          ["Agentic Workflow", "包含模型决策节点但主干可控的工作流"],
+          ["Pipeline", "数据依次经过哪些处理环节（解析→校验→检索→核验→排序）"],
+          ["Orchestration", "谁负责调度整个流程（你项目中是后端确定性代码）"],
+          ["Planning", "任务规划（拆解子目标并动态调整顺序）"],
+          ["Reasoning", "模型推理（分析约束、歧义与因果关系）"],
+          ["Action", "调用外部工具或接口执行真实动作"],
+          ["Observation", "获取工具执行结果作为下一步输入"],
+          ["Memory", "保存历史任务与上下文状态"],
+          ["Tool Use", "使用外部工具弥补模型实时数据与计算短板"],
+          ["ReAct", "Reasoning + Acting + Observation 循环范式"],
+          ["Router", "判断请求应该进入哪条处理路径（短指令 vs 在线解析）"],
+          ["Deterministic Logic", "确定性程序规则（JSON校验、去重、三值逻辑、排序）"],
+          ["Human-in-the-loop", "人工确认与干预（澄清追问、未知信息由用户判断）"],
+          ["Single Agent", "单智能体架构"],
+          ["Multi-Agent", "多智能体协作架构"],
+          ["MVP", "最小可行产品"]
+        ],
+        note: "核心定位提醒：你的项目更准确的描述是「基于 LLM 语义解析、确定性检索工作流和有限多轮交互的任务型 POI 搜索助手」。还没有实现完整的自主规划与 ReAct 循环。",
+        followups: [
+          ["第一层", "你的 Agent 是怎么工作的？", "按 6 步主链路脱稿讲清：LLM 解析 JSON → 后端校验 → 高德参数映射 → 检索候选 → 三值核验与排序 → 前端展示。"],
+          ["第二层", "为什么需要 Agent？普通 Workflow 能不能做？", "自然语言表达长尾多变（硬/软条件混杂、口语省略），纯关键词/规则 Workflow 维护成本极高，需要 LLM 承担语义理解节点。"],
+          ["第三层", "你的系统没有自主规划，也没有动态选择工具，为什么叫 Agent？", "坦诚界定它是 Agentic Workflow / 任务型助手 MVP。在车机低延迟、高可控场景下，优先用确定性编排收敛边界，而不是盲目追求全自主 ReAct。"]
+        ]
+      },
+      {
+        id: "02",
+        title: "大语言模型基础",
+        priority: "P0",
+        time: "1h",
+        concepts: [
+          ["Transformer", "大模型的基础架构"],
+          ["Token", "模型处理文本的基本单位"],
+          ["Tokenizer", "文本如何被切分为 Token"],
+          ["Embedding", "文本如何转换为向量表示"],
+          ["Attention", "模型如何关联上下文信息"],
+          ["Context Window", "一次能够处理的上下文最大范围"],
+          ["Next Token Prediction", "大模型逐 Token 生成文本的基本机制"],
+          ["Inference", "模型推理（线上预测阶段）"],
+          ["Pre-training", "预训练（获取通用语言与世界知识）"],
+          ["SFT", "监督微调（学习指令遵循与任务格式）"],
+          ["RLHF", "基于人类反馈的强化学习"],
+          ["Temperature", "输出随机性控制（0 最偏向高概率词）"],
+          ["Top-P", "核采样，控制候选词累计概率范围"],
+          ["Max Tokens", "单次最大生成长度上限"],
+          ["Thinking Mode", "思考模式（先输出推理链再给答案）"],
+          ["Reasoning Token", "推理过程额外消耗的 Token"],
+          ["Dense", "稠密模型（每次激活全部参数）"],
+          ["MoE", "混合专家架构（如 Qwen 3.5 35B-A3B，仅激活部分专家）"],
+          ["模型参数量", "9B、14B、35B 代表模型规模与算力/能力权衡"],
+          ["蒸馏 Distillation", "小模型如何学习大模型的输出或分布能力"]
+        ],
+        code: `{
+  "temperature": 0,
+  "max_tokens": 1500,
+  "enable_thinking": false,
+  "response_format": { "type": "json_object" }
+}`,
+        note: "记住上面代码里的四个参数各自解决什么问题：temperature=0 降随机；max_tokens=1500 足够覆盖 JSON 且防失控拖慢耗时；enable_thinking=false 保障车机响应速度；json_object 强制合法 JSON 语法。",
+        followups: [
+          ["第一层", "为什么 Temperature 设置为 0？", "结构化 JSON 解析属于确定性提取任务，不需要创意发散；设为 0 可最大限度降低随机采样带来的字段抖动。"],
+          ["第二层", "Temperature 为 0 能保证每次输出完全一致吗？", "不能绝对保证。GPU 并行浮点计算误差、动态批处理、供应商负载均衡或模型权重微调都可能导致细微差异。"],
+          ["第三层", "如果不能保证一致性，你如何设计评测和线上稳定性保障？", "评测侧用断言 + 重复实验评估波动率；工程侧靠 JSON Mode、后端 Schema/规则校验、错误反馈重试 1 次和异常兜底。"]
+        ]
+      },
+      {
+        id: "03",
+        title: "Prompt Engineering 提示词工程",
+        priority: "P0",
+        time: "1.5h",
+        concepts: [
+          ["System Prompt", "定义模型职责、协议与硬规则"],
+          ["User Prompt", "用户实际输入"],
+          ["Prompt Template", "可复用的提示词模板"],
+          ["Instruction", "明确的任务指令"],
+          ["Role", "角色定义（仅负责 POI 搜索意图解析）"],
+          ["Context", "上下文信息"],
+          ["Output Format", "输出格式约束"],
+          ["Constraints", "禁止事项与边界约束"],
+          ["Zero-shot", "不提供示例直接提问"],
+          ["One-shot", "提供 1 个示例"],
+          ["Few-shot", "提供多个示例"],
+          ["Positive Example", "正确示例"],
+          ["Negative Example", "错误示例"],
+          ["Counterexample", "反例（防止高频误判）"],
+          ["Chain of Thought", "思维链引导"],
+          ["Prompt Chaining", "多阶段提示词拆解"],
+          ["Prompt Injection", "提示词注入攻击与防范"],
+          ["Prompt Compression", "提示词压缩瘦身"],
+          ["Prompt Caching", "提示词缓存复用前缀"],
+          ["Prompt Versioning", "提示词版本管理（如 v0.6 vs v0.7）"],
+          ["Schema", "输出数据结构约定"],
+          ["Guardrails", "输入输出保护规则"],
+          ["Error-driven Iteration", "基于 Bad Case 错误案例迭代"],
+          ["Instruction Conflict", "多条规则冲突"],
+          ["Rule Priority", "规则优先级排序"]
+        ],
+        note: "拆解 6,600 Token 的 Prompt 结构：角色定义、意图定义、品类字典（如咖啡馆/便利店统一分类）、字段协议、硬/软条件规则、对话规则（缺失/歧义）、Few-shot 示例、异常与禁止编造规则。",
+        followups: [
+          ["第一层", "你的 Prompt 是怎么设计的？", "按 8 大模块化结构组织，结合失败案例做 Error-driven Iteration，并明确规则优先级防止冲突。"],
+          ["第二层", "为什么需要这么长的 Prompt（约 6,600 Token）？", "因为需要精确覆盖品类字典、字段枚举、硬/软条件区分和边界示例，减少模型自由理解带来的口径漂移。"],
+          ["第三层", "如果删掉一半 Prompt，你如何证明准确率不会明显下降？", "使用消融实验（Ablation Study）：逐块移除品类字典、示例或次要规则，在固定测试集上对比通过率、延迟和成本。"]
+        ]
+      },
+      {
+        id: "04",
+        title: "意图识别与结构化输出",
+        priority: "P0",
+        time: "2h",
+        concepts: [
+          ["NLP / NLU", "自然语言处理与自然语言理解"],
+          ["Intent Classification", "意图分类（搜索 / 澄清 / 闲聊越界）"],
+          ["Entity Recognition / NER", "命名实体识别（川菜、3公里、100元）"],
+          ["Slot Filling", "槽位填充"],
+          ["Semantic Parsing", "语义解析（转为可执行结构）"],
+          ["Semantic Frame", "结构化语义框架"],
+          ["JSON / JSON Schema", "数据交换格式与结构校验约束"],
+          ["Structured Output / JSON Mode", "结构化输出模式"],
+          ["Schema Validation", "字段结构与枚举合法性校验"],
+          ["Enum", "枚举值限定"],
+          ["Required / Optional Field", "必填与可选字段"],
+          ["Data Type", "数据类型（数字、布尔、字符串、数组）"],
+          ["Normalization", "标准化（“三公里”→ 3000）"],
+          ["Unit Conversion", "单位换算"],
+          ["Category Mapping", "品类映射（杂货店 vs 便利店）"],
+          ["Ontology / Taxonomy", "领域概念体系与分类体系"],
+          ["Semantic Ambiguity", "语义歧义识别"],
+          ["Hard Constraint", "硬条件（不满足必须排除或待核验）"],
+          ["Soft Preference", "软偏好（用于排序加权）"],
+          ["AND / OR / NOT", "条件逻辑组合"],
+          ["Boundary Value", "边界值（不超过100元是否包含100）"],
+          ["Missing Value", "字段缺失处理"],
+          ["Conflict Detection", "条件冲突识别"],
+          ["Clarification", "主动澄清追问"],
+          ["Out-of-scope", "超出能力范围拒识"]
+        ],
+        code: `// 示意结构（非源码逐字段复刻）
+{
+  "intent": "search",
+  "target": { "category": "restaurant", "keyword": "川菜" },
+  "scope": { "type": "nearby", "radius": 3000 },
+  "constraints": [
+    { "field": "price", "operator": "<=", "value": 100 },
+    { "field": "parking", "operator": "=", "value": true }
+  ],
+  "preferences": [
+    { "field": "rating", "direction": "higher" }
+  ]
+}`,
+        note: "必背四组区分：100元以内（硬）vs 尽量便宜（软）；附近3公里（明确半径）vs 再近一点（相对修改）；要有停车场（必须核验）vs 最好有停车场（排序偏好）；咖啡馆或便利店（OR）vs 咖啡馆且有停车位（AND）。",
+        followups: [
+          ["第一层", "LLM 怎么理解用户的复杂需求？", "通过 Semantic Parsing 把自然语言拆解成意图、目标、范围、硬约束数组和软偏好数组。"],
+          ["第二层", "模型返回了合法 JSON，就一定代表理解正确吗？", "绝对不是！JSON 语法合法、字段符合协议（Schema）、语义理解正确，是三个完全独立的评测维度。"],
+          ["第三层", "用户输入“找一家便宜但不要太便宜的餐厅”，系统怎么处理？", "这是典型的模糊区间表达，不能擅自编造 20~60 元硬过滤。要么映射到适中/性价比软偏好，要么触发澄清追问确认预算区间。"]
+        ]
+      },
+      {
+        id: "05",
+        title: "API、Function Calling 与 Tool Calling",
+        priority: "P0",
+        time: "1.5h",
+        concepts: [
+          ["API / SDK", "系统间能力接口 vs 封装好的开发工具包"],
+          ["HTTP / RESTful API", "请求响应协议与常见接口风格"],
+          ["GET / POST", "常见 HTTP 请求方法"],
+          ["Endpoint", "接口地址"],
+          ["Header / Request Body", "请求头与请求体"],
+          ["Query Parameter", "URL 查询参数"],
+          ["Response / Status Code", "接口返回与状态码（如 200、429、451）"],
+          ["API Key", "接口身份认证密钥"],
+          ["JSON Serialization / Deserialization", "序列化与反序列化"],
+          ["Parameter Mapping", "语义字段到外部 API 参数的映射"],
+          ["Function Calling / Tool Calling", "模型生成工具调用请求"],
+          ["Tool Schema", "工具名称、用途与参数协议"],
+          ["Tool Execution / Tool Result", "程序执行工具并回传结果"],
+          ["MCP", "模型与外部工具连接的标准协议"],
+          ["API Gateway", "API 网关"],
+          ["Timeout / Retry", "超时与重试机制"],
+          ["Rate Limit / QPS / Concurrency", "限流、每秒请求数与并发"],
+          ["Idempotency", "幂等性（重复请求无副作用）"],
+          ["CORS", "跨域资源共享"]
+        ],
+        note: "澄清关键事实：当前核心解析代码使用的是「JSON Mode + 程序参数映射」，不是原生 Function Calling。即便用 Tool Calling，真正向高德发 HTTP 请求的依然是你的后端程序。",
+        followups: [
+          ["第一层", "你如何调用高德 API？", "后端先校验 LLM 返回的语义 JSON，再把 category/radius/keyword 映射为高德 Web 服务 REST API 的 Query 参数发起 HTTP GET 请求。"],
+          ["第二层", "为什么不用原生 Function Calling？", "当前只接入高德单一检索源且流程确定，JSON Mode + 程序映射更轻量、可控、易于做字段校验和跨模型横向评测。"],
+          ["第三层", "未来同时接入高德、美团、点评和停车服务，如何重新设计？", "抽象统一 Tool Registry / MCP 层，由 Router 或 Tool Calling 决定调用哪些工具，并用并行调度、结果融合去重和统一字段标准化收口。"]
+        ]
+      },
+      {
+        id: "06",
+        title: "POI 检索、召回、过滤与排序",
+        priority: "P0",
+        time: "2h",
+        concepts: [
+          ["POI / AOI / GIS", "兴趣点、兴趣区域、地理信息系统"],
+          ["经纬度与坐标系", "WGS-84、GCJ-02（高德常用）、BD-09"],
+          ["Geocoding / Reverse Geocoding", "地址⇄经纬度编码与逆编码"],
+          ["Landmark / Search Anchor", "地标与搜索中心点"],
+          ["Radius / Polygon Search", "半径搜索与多边形区域搜索"],
+          ["直线距离 vs 道路距离", "几何距离不等于实际驾车可达距离"],
+          ["ETA / Route Planning", "预计到达时间与路径规划"],
+          ["Along-route / Detour", "沿途搜索、额外绕行距离与绕行时间"],
+          ["Map Matching", "轨迹地图匹配"],
+          ["Query Understanding / Rewrite / Expansion", "查询理解、改写与扩展"],
+          ["Keyword / Category Search", "关键词检索与品类检索"],
+          ["Recall / Candidate Set", "召回与候选集"],
+          ["Multi-channel Recall", "多路召回（如品类+关键词）"],
+          ["Pagination / Deduplication", "分页拉取与结果去重"],
+          ["Filtering / Ranking / Re-ranking", "过滤、排序与重排序"],
+          ["Top-K / Weighted Scoring", "返回前 K 个与加权打分"],
+          ["Min-Max Normalization", "特征归一化消除量纲差异"],
+          ["Tie-breaking", "同分破平规则"],
+          ["Cold Start / Long-tail / Zero-result", "冷启动、长尾词与无结果场景"],
+          ["Constraint Relaxation", "无结果时有策略地放宽约束"],
+          ["Diversity / Personalization", "结果多样性与个性化"]
+        ],
+        note: "记住项目真实参数：默认半径 3km、显式最大 50km、单次最多 4 品类 × 3 页 × 25 条 = 理论最大 300 条原始候选；软偏好权重为 距离4 / 价格3 / 评分2 / 原序1；停车信息需明确证据，未知单独展示。",
+        followups: [
+          ["第一层", "你如何找到附近的川菜馆？", "以当前位置/地标为锚点，用 3km 半径和川菜关键词/品类调用高德多页召回，再去重、三值核验和加权排序。"],
+          ["第二层", "直线距离最近的餐厅一定最方便到达吗？", "不一定，可能隔河、高架单行或掉头绕远，真实车机体验需结合道路距离和 ETA。"],
+          ["第三层", "召回 300 家餐厅，要调 300 次路线规划接口吗？", "绝不能。标准方案是漏斗式：先按直线距离、硬条件和评分粗筛截断到 Top 10~20，再批量调算路接口精排，控制成本与延迟。"]
+        ]
+      },
+      {
+        id: "07",
+        title: "多轮对话与上下文管理",
+        priority: "P0",
+        time: "1.5h",
+        concepts: [
+          ["Multi-turn Dialogue / Session", "多轮对话与会话边界"],
+          ["Context / Conversation History", "上下文与历史记录"],
+          ["Dialogue State / DST", "当前对话状态与状态追踪"],
+          ["State Machine", "有限状态机管理交互迁移"],
+          ["Slot Update / Merge / Reset", "槽位更新、合并与重置"],
+          ["Coreference / Ellipsis Resolution", "指代消解与省略补全"],
+          ["Follow-up Query", "后续追问"],
+          ["Intent / Task Switching", "意图切换与任务切换"],
+          ["Active Task", "当前活跃任务"],
+          ["Reference Resolution", "“第二家”“刚才那个”定位"],
+          ["Short-term / Long-term Memory", "短期会话记忆 vs 长期用户偏好"],
+          ["Context Truncation / Summarization", "上下文截断与摘要压缩"],
+          ["Confirmation / Clarification / Disambiguation", "确认、澄清与消歧"],
+          ["Constraint Relaxation", "条件放宽引导"],
+          ["Session Expiry", "会话过期机制"]
+        ],
+        note: "真实能力边界：网页支持有限短指令（基于上次搜索修改条件、选择列表中某项，完整新查询替换原任务）；CLI 和解析接口仍按单轮处理，尚未实现完整长期记忆。",
+        followups: [
+          ["第一层", "你的多轮对话怎么实现？", "前端维护当前任务状态（activeTask），短指令（如加条件、选第几家）直接做状态合并/选择；完整新需求则重置任务。"],
+          ["第二层", "用户说“再近一点”，怎么知道是修改距离而不是重搜？", "结合当前存在活跃任务 + 短指令特征识别，将其判定为对 scope/radius 的相对更新而非新意图。"],
+          ["第三层", "用户说“换成咖啡馆”，之前的人均100元和停车条件要继承吗？", "没有唯一答案，但要有清晰策略：品类切换时，强空间约束（如位置/距离）可保留，品类强相关条件（如人均100）可重置或轻提示用户确认。"]
+        ]
+      },
+      {
+        id: "08",
+        title: "模型评测与选型",
+        priority: "P0",
+        time: "3h",
+        concepts: [
+          ["Benchmark / Eval Dataset / Ground Truth", "基准评测、评测集与标准答案"],
+          ["Annotation / Guideline / IAA", "标注、标注规范与标注者一致性"],
+          ["Stratified Sampling / Sample Size", "分层抽样与样本量代表性"],
+          ["Synthetic vs Real-world Data", "合成数据 vs 真实用户日志"],
+          ["Positive / Negative / Edge / Hard / OOD", "五类必覆盖测试样本"],
+          ["Train / Val / Test Split", "数据集划分"],
+          ["Data Leakage / Contamination / Overfitting", "数据泄漏、测试集污染与过拟合"],
+          ["Holdout Set", "独立保留验证集（防止对着测试集调 Prompt）"],
+          ["Accuracy / Precision / Recall / F1", "经典分类指标与混淆矩阵"],
+          ["Exact Match vs Semantic Match", "完全匹配 vs 语义等价匹配"],
+          ["Slot / Intent Accuracy", "槽位与意图准确率"],
+          ["JSON Valid / Schema Pass Rate", "语法合法率与协议通过率"],
+          ["First-pass / Final Pass Rate", "首次通过率与重试后最终通过率"],
+          ["Task Success / Hallucination Rate", "端到端成功率与幻觉率"],
+          ["Top-K / MRR / NDCG", "检索与排序质量指标"],
+          ["Latency / P50 / P90 / P95 / P99", "分位数耗时（关注长尾）"],
+          ["TTFT / TPOT / TPS / Throughput", "首 Token 延迟、生成速度与吞吐"],
+          ["Confidence Interval / McNemar Test", "置信区间与配对显著性检验"],
+          ["Control Variables / Ablation Study", "控制变量与消融实验"],
+          ["Rule-based / Human / LLM-as-a-Judge", "三类评测打分方法"],
+          ["Offline / Online Eval / A/B Testing", "离线评测、线上实验与 AB 测试"],
+          ["Regression / Bad Case / RCA", "回归测试、失败案例与根因分析"]
+        ],
+        note: "记住核心数据：100 条独立用例 × 5 款模型 = 500 组结果。DeepSeek V4.1 Flash（关思考）97% / P50 1.04s / P95 1.64s；GLM 5.3 Flash（开思考）98% / P50 4.68s / P95 14.96s。前往「评测与成本实验室」查看完整交互表与 5 大漏洞！",
+        followups: [
+          ["第一层", "为什么选择 DeepSeek？", "在 100 条测试集上通过率 97%，与 GLM 的 98% 仅差 1 条，但 P50（1.04s vs 4.68s）和 P95（1.64s vs 14.96s）快数倍，更匹配车机实时交互。"],
+          ["第二层", "97% 是怎么算出来的？为什么只测 100 条？", "严格语义通过率要求首次原始输出和最终结果均满足断言。100 条是 MVP 阶段低成本快速验证基线，样本不足以得出显著性结论，已规划扩充真实日志与保留集。"],
+          ["第三层", "评测集、标准答案和 Prompt 都是你写的，如何证明没有过拟合？", "承认存在风险；改进方案是拆分开发集与独立 Holdout 保留集、引入真实匿名用户 Query、交叉复核 Ground Truth（如杂货店≠便利店）并做盲测。"]
+        ]
+      },
+      {
+        id: "09",
+        title: "Token 与成本优化",
+        priority: "P0",
+        time: "1.5h",
+        concepts: [
+          ["Input / Output / Reasoning / Total Token", "四类 Token 构成与计费差异"],
+          ["Static vs Dynamic Prompt", "固定前缀规则 vs 动态用户输入"],
+          ["Cost per Request / 1K / Success Task", "单次、千次与每成功任务成本"],
+          ["Prompt / Prefix Caching", "提示词前缀缓存"],
+          ["KV Cache", "模型推理中间状态缓存"],
+          ["Cache Hit / Miss Rate & TTL", "命中率、未命中与缓存有效期"],
+          ["Semantic Cache", "语义相似 Query 缓存"],
+          ["Prompt Compression / Dynamic Loading", "压缩与按需动态加载字典/示例"],
+          ["Model Routing / Cascade", "简单请求走小模型、难例升级大模型"],
+          ["Token Budget / Cost-Quality Trade-off", "预算控制与效果权衡"],
+          ["ROI", "投资回报率"]
+        ],
+        note: "必会公式：单次成本 = (输入Token×输入单价 + 输出Token×输出单价) / 1,000,000；降本率 = (原成本 - 新成本) / 原成本。按 13.8 元/千次计，10万次/日 ≈ 4.14万/月，100万次/日 ≈ 41.4万/月。",
+        followups: [
+          ["第一层", "你的 API 成本怎么算？", "先看平均输入/输出 Token 与单价，算出千次成本（基准约 13.8 元/千次），再按日调用量外推月成本；特别注意缓存与思考 Token 另计。"],
+          ["第二层", "为什么上下文缓存可以降本？", "约 6,600 Token 中绝大部分是固定不变的 System Prompt 前缀，供应商复用 KV Cache 后可大幅减少重复 Prefill 计算，给予折扣计费。"],
+          ["第三层", "预计降本 50%–70%，假设的命中率和折扣是多少？缓存失效怎么办？", "用「评测与成本实验室」滑块现场演算！若缓存失效或命中率低，需同步推进 Prompt 压缩、按需加载品类字典与小模型路由兜底。"]
+        ]
+      },
+      {
+        id: "10",
+        title: "幻觉、稳定性与异常处理",
+        priority: "P0",
+        time: "1.5h",
+        concepts: [
+          ["Hallucination / Grounding", "幻觉与基于外部权威事实生成"],
+          ["Factuality / Faithfulness / Evidence", "事实正确性、证据忠实度"],
+          ["Source of Truth", "权威数据源（高德实时数据）"],
+          ["Missing Data / Unknown / Abstention", "数据缺失时保持克制不下武断结论"],
+          ["Confidence / Calibration", "置信度与校准"],
+          ["False Positive / False Negative", "误判满足 vs 误判不满足"],
+          ["Three-valued Logic", "真 / 未知 / 假三值逻辑核验"],
+          ["Deterministic Validation", "确定性规则核验"],
+          ["Timeout / Retry / Exponential Backoff", "超时、重试与指数退避"],
+          ["Fallback / Graceful Degradation / Circuit Breaker", "兜底、降级与熔断"],
+          ["Weak Network / Offline / Cache Fallback", "车机弱网、离线与缓存兜底"],
+          ["SLA / SLO / Availability", "服务等级协议与可用性目标"],
+          ["Monitoring / Logging / Trace ID / Observability", "监控、日志、链路追踪与可观测性"],
+          ["Rollback / Canary Release", "版本回滚与灰度发布"],
+          ["Unit / Integration / E2E / Regression / Fault Injection", "测试金字塔与故障注入"]
+        ],
+        note: "项目亮点：高德未提供停车字段时，三值逻辑将其归入“未知”单独展示，绝不为了凑结果而假装“有停车位”。",
+        followups: [
+          ["第一层", "你怎么减少模型幻觉？", "职责切分：LLM 只做语义解析不做事实判断；地点信息必须来自高德 API；硬条件由程序按三值逻辑核验。"],
+          ["第二层", "为什么不能把高德返回的结果全部交给模型判断？", "① 候选可达上百条，全喂给模型 Token 成本与延迟爆炸；② 模型对缺失字段和数字比较容易误判；③ 规则核验 100% 可解释可回归。"],
+          ["第三层", "如果 90% 的餐厅都没有停车字段，系统还有价值吗？", "仍有部分价值（价格/距离/评分核验），但停车体验会受损。需坦诚展示覆盖率、区分“已确认/未知”、鼓励用户致电或接入点评/停车场等补充数据源。"]
+        ]
+      },
+      {
+        id: "11",
+        title: "产品设计、业务指标与商业价值",
+        priority: "P1",
+        time: "1.5h",
+        concepts: [
+          ["User Persona / Journey / JTBD", "用户画像、旅程与待办任务"],
+          ["Value Proposition / PMF / MVP", "价值主张、市场匹配与最小可行产品"],
+          ["PRD / User Story / Acceptance Criteria", "需求文档与验收标准"],
+          ["RICE / Kano Model", "需求优先级排序方法"],
+          ["Build vs Buy / Opportunity Cost", "自研与采购权衡"],
+          ["HMI / Voice-first / Cognitive Load", "车机人机交互、语音优先与认知负担"],
+          ["ASR / TTS / VAD / WER / Wake Word / Barge-in", "车机语音链路核心术语"],
+          ["行驶态 vs 驻车态 / 主驾 vs 副驾", "车机差异化安全交互约束"],
+          ["DAU / MAU / 渗透率", "规模与渗透指标"],
+          ["Query / Task / First-turn Success Rate", "查询、任务与首轮成功率"],
+          ["Zero-result / Reformulation / Clarification Rate", "无结果率、改写率与澄清率"],
+          ["Time to Destination Selection", "确定目的地所需时间（北极星候选）"],
+          ["CTR / 导航转化率 / Abandonment Rate", "点击、导航转化与放弃率"],
+          ["Retention / CSAT / Cost per Successful Nav", "留存、满意度与单次成功导航成本"],
+          ["B端授权 / SaaS / 本地生活 CPS/CPA", "商业化模式与生态平衡"]
+        ],
+        note: "建议核心业务指标聚焦：① 复杂 POI 搜索任务成功率；② 用户从表达需求到确认目的地所需时间。",
+        followups: [
+          ["第一层", "你为什么要做这个产品？", "用户在开车或出行场景下，复杂条件组合用传统筛选框点按效率低、易分心，希望用一句自然语言直达可核验结果。"],
+          ["第二层", "用户为什么不用手机高德地图？", "手机高频触控在车机不安全；且传统地图对“复合条件核验+未知信息诚实提示+软偏好动态重排”的体验仍有优化空间。"],
+          ["第三层", "主机厂为什么要额外付费？怎么证明 ROI？", "从座舱智能化差异化卖点、降低行驶分心提升安全感、缩短搜索耗时提升导航转化率，以及单车模型调用成本可控（单次几厘到1分钱级）来核算 ROI。"]
+        ]
+      },
+      {
+        id: "12",
+        title: "系统架构与技术拓展",
+        priority: "P2",
+        time: "2h",
+        concepts: [
+          ["RAG / Embedding / Vector DB / Chunking", "检索增强生成基础链路"],
+          ["BM25 / Dense / Sparse / Hybrid Search / Reranker", "混合检索与重排序"],
+          ["Fine-tuning / LoRA / QLoRA / DPO / Quantization", "微调、对齐与量化"],
+          ["Small Language Model / On-device Model", "端侧小模型部署"],
+          ["Node.js / JS / CLI / Localhost / Env", "当前项目技术栈基础"],
+          ["Git / GitHub Pages / Docker / Render", "托管与部署方式"],
+          ["Redis / WebSocket / SSE / Streaming", "缓存与流式通信"],
+          ["Dev / Staging / Production", "三套环境隔离"],
+          ["API Key 保护 / HTTPS / 脱敏 / 数据最小化", "基础安全与位置隐私"],
+          ["跨境数据与第三方模型数据边界", "出海欧洲合规意识"]
+        ],
+        note: "高分回答锚点：为什么没用 RAG/向量库？因为当前距离、位置、营业状态是结构化实时事实，依赖高德 API；未来若接入评论、氛围、适合约会等非结构化信息，再评估 Hybrid Search + RAG。",
+        followups: [
+          ["第一层", "为什么不使用向量数据库和 RAG？", "结构化实时地理事实适合精确 API 检索与确定性核验，强行上 RAG 反而增加延迟、成本和过期风险。"],
+          ["第二层", "为什么不直接微调一个小模型做意图识别？", "当前规则与 Schema 仍在快速迭代、标注样本仅百条级，Prompt Engineering 迭代最快、维护成本最低；等累积数千上万真实日志且需求稳定后，再评估 LoRA/蒸馏降本。"],
+          ["第三层", "如果推广到欧洲，最大的挑战是什么？", "GDPR 位置隐私合规、数据跨境传输边界、多语言本地化表达，以及海外地图数据源（如 Google Places / HERE）属性覆盖率差异。"]
+        ]
+      }
+    ];
+
+    const BENCH_DATA = [
+      { model: "Qwen 3.5 9B", thinking: "关闭", pass: 89, p50: 3.38, p95: 7.05, note: "准确率偏低，暂不作为主选" },
+      { model: "GLM 5.3 Flash", thinking: "开启", pass: 98, p50: 4.68, p95: 14.96, note: "通过率最高但 P95 过慢（思考模式差异）" },
+      { model: "DeepSeek V4.1 Flash", thinking: "关闭", pass: 97, p50: 1.04, p95: 1.64, note: "✅ 当前阶段性主选：速度与精度平衡最优" },
+      { model: "Qwen 3.5 35B-A3B", thinking: "关闭", pass: 97, p50: 2.84, p95: 5.16, note: "MoE 精度达标，可作为备选对比项" },
+      { model: "Qwen 3 14B", thinking: "关闭", pass: 92, p50: 2.71, p95: 6.39, note: "通过率与速度均弱于 DeepSeek" }
+    ];
+
+    const BENCH_FLAWS = [
+      "<strong>① 500 条评测怎么来的？</strong> 实际是 100 条独立测试用例 × 5 个模型 = 500 组组合结果，不能说成 500 条独立用户需求。",
+      "<strong>② 97% 是什么准确率？</strong> 是严格语义评测通过率（首轮原始输出和最终结果都需满足断言），不代表 97% 餐厅真实满足或用户满意。",
+      "<strong>③ 98% 和 97% 差别大吗？</strong> 100 条样本只差 1 条，不足以支持统计显著性结论，应表述为“通过率接近，结合时延和成本做阶段性选型”。",
+      "<strong>④ GLM 开思考、DeepSeek 关思考公平吗？</strong> 不能直接证明模型绝对能力，应说明这是“实际可用配置下的产品表现对比”，后续需补同配置对照实验。",
+      "<strong>⑤ P95 1.64s 是完整搜索耗时吗？</strong> 不是！仅记录 parse 语义解析耗时（含重试、扣限流等待），未含高德检索、核验、排序与前端渲染。"
+    ];
+
+    const RISKS = [
+      {
+        title: "车机导航 Agent",
+        level: "高风险",
+        cls: "p0",
+        issue: "自主规划和动态工具决策能力有限，主流程仍由程序预定义。",
+        safe: "“面向车机场景的 LLM 语义解析与任务型 POI 搜索助手 MVP（采用确定性工作流编排）。”"
+      },
+      {
+        title: "沿途、不绕路",
+        level: "高风险",
+        cls: "p0",
+        issue: "GitHub README 明确写明暂不支持路线规划，当前版本无法真实核验额外绕行时间。",
+        safe: "简历案例改为已实现的“3公里内、人均100元以下、有停车位的川菜馆”；沿途不绕路列为下一阶段规划（公式：T(起点→POI→终点) - T(起点→终点)）。"
+      },
+      {
+        title: "准确率 97%",
+        level: "高风险",
+        cls: "p0",
+        issue: "实际为 v0.6 历史版本的 100 条语义解析严格通过率，并非端到端推荐成功率。",
+        safe: "“在上一轮 v0.6 固定 100 条语义测试集上，DeepSeek 严格通过率达 97%；v0.7.0 已优化规则并增设 28 项离线测试，待全量复测。”"
+      },
+      {
+        title: "P95 1.64s",
+        level: "高风险",
+        cls: "p0",
+        issue: "仅为 LLM parse 语义解析链路耗时（扣除了限流等待），不含高德搜索和渲染。",
+        safe: "“语义解析链路 P50 为 1.04s、P95 为 1.64s（不含外部地图检索与前端渲染耗时）。”"
+      },
+      {
+        title: "接口联调阶段",
+        level: "高风险",
+        cls: "p0",
+        issue: "面试官容易误解为已经进入主机厂车机真实联调。",
+        safe: "明确说明是“个人后端服务、大模型 API 与高德 Web 服务 API 的联调验证”，非主机厂实车接口。"
+      },
+      {
+        title: "多轮追问",
+        level: "中风险",
+        cls: "p1",
+        issue: "目前网页端主要是有限短指令与任务状态更新，CLI 仍为单轮，无长期记忆。",
+        safe: "“已支持网页端有限短指令（改条件、选结果），完整上下文记忆与复杂指代消解在下一阶段演进。”"
+      },
+      {
+        title: "预计降本 50%–70%",
+        level: "中风险",
+        cls: "p1",
+        issue: "97.2% 成本占比与降本幅度缺少单独审计表复算，容易被当场追问假设前提。",
+        safe: "现场给出公式并说明假设条件（固定前缀占比、假设缓存命中率 80% 与供应商折扣），强调整体需上线压测验证。"
+      }
+    ];
+
+    const MOCK_QUESTIONS = [
+      // Round 1 (15)
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "为什么要做这个项目？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "用户的核心痛点是什么？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "为什么传统导航搜索解决不了？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "为什么需要大模型？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "为什么不直接使用关键词搜索？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "整个产品的工作流程是什么？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "你个人负责了哪些部分？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "怎么定义 MVP？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "硬条件和软偏好如何区分？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "用户搜索不到结果怎么办？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "如何设计多轮交互？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "为什么选择 DeepSeek？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "项目现在进展到哪里？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "如果上线，如何衡量产品价值？" },
+      { round: "r1", rName: "第一轮：AI 产品经理", q: "下一阶段准备做什么？" },
+      // Round 2 (25)
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "JSON Mode 和 Function Calling 有什么区别？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "你的项目为什么叫 Agent？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "Prompt 如何设计？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "为什么需要 6600 个 Token？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "为什么 Temperature 设置为 0？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "返回 JSON 不合法怎么办？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "JSON 合法但语义错误怎么办？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "为什么要做字段级校验？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "为什么不用 RAG？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "为什么不微调模型？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "高德不支持的筛选条件怎么办？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "三值逻辑如何实现？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "召回和排序有什么区别？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "为什么排序权重是 4、3、2、1？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "多轮对话的状态保存在什么地方？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "100 条评测集怎么构建？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "97% 通过率怎么计算？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "如何避免测试集过拟合？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "为什么不同模型使用不同思考模式？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "P95 怎么计算？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "API 调用失败算不算模型错误？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "28 项回归测试测了什么？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "缓存如何实现？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "如何证明降本 50%？" },
+      { round: "r2", rName: "第二轮：技术/算法负责人", q: "给你现场增加一个需求，你如何修改整个系统？" },
+      // Round 3 (15)
+      { round: "r3", rName: "第三轮：业务/高管", q: "这个项目最大的商业价值是什么？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "为什么车企愿意采购你的产品？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "和高德现有产品相比，你有什么差异化？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "竞争对手复制你的方案需要多久？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "你的产品壁垒是什么？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "如果模型准确率从 97% 下降至 95%，但成本下降 80%，你选哪个？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "如果只能保留三个功能，你保留什么？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "如果日调用量达到 100 万次，怎么控制成本？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "如果用户不愿意进行第二轮对话怎么办？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "如果地图数据覆盖率很低怎么办？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "你如何验证 AI 比传统搜索更好？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "如果推广到欧洲，最大的挑战是什么？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "如何处理位置隐私和第三方模型的数据传输？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "未来三个月的产品路线图是什么？" },
+      { round: "r3", rName: "第三轮：业务/高管", q: "如果重新做一次，你会做出哪些不同的技术决策？" }
+    ];
+
+    // ==================== STATE ====================
+    const STORE_KEY = "poi_agent_pm_interview_v1";
+    let state = loadState();
+    let currentModuleFilter = "all";
+    let currentRoundFilter = "all";
+    let searchQuery = "";
+    let selectedArchId = "llm";
+    let tvlState = { a: "true", b: "unknown" };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { concepts: {}, ratings: {}, drafts: {}, dark: false };
+    }
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // ==================== THEME & TABS ====================
+    if (state.dark) document.body.classList.add("dark");
+    const themeBtn = document.getElementById("themeToggle");
+    function updateThemeBtn() {
+      themeBtn.textContent = document.body.classList.contains("dark") ? "☀️ 浅色" : "🌙 深色";
+    }
+    updateThemeBtn();
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      state.dark = document.body.classList.contains("dark");
+      saveState();
+      updateThemeBtn();
+    });
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tabId));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tabId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".tab").forEach(t => {
+      t.addEventListener("click", () => switchTab(t.dataset.tab));
+    });
+
+    // ==================== PROGRESS ====================
+    const TOTAL_CONCEPTS = MODULES.reduce((s, m) => s + m.concepts.length, 0);
+    const TOTAL_QUESTIONS = MOCK_QUESTIONS.length;
+
+    function updateProgress() {
+      const doneConcepts = Object.values(state.concepts).filter(Boolean).length;
+      const doneQs = Object.values(state.ratings).filter(r => r === "good").length;
+      const pct = Math.round(((doneConcepts + doneQs) / (TOTAL_CONCEPTS + TOTAL_QUESTIONS)) * 100);
+      document.getElementById("statConcepts").textContent = `概念掌握：${doneConcepts} / ${TOTAL_CONCEPTS}`;
+      document.getElementById("statQuestions").textContent = `模拟题稳了：${doneQs} / ${TOTAL_QUESTIONS}`;
+      document.getElementById("overallBar").style.width = pct + "%";
+      document.getElementById("overallPct").textContent = pct + "%";
+      renderOverviewTable();
+    }
+
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      if (!confirm("确定清空所有本地勾选进度和回答草稿吗？")) return;
+      state = { concepts: {}, ratings: {}, drafts: {}, dark: state.dark };
+      saveState();
+      renderAll();
+    });
+
+    // ==================== OVERVIEW ====================
+    function renderStudySteps() {
+      const el = document.getElementById("studySteps");
+      el.innerHTML = STUDY_STEPS.map((s, i) => `
+        <div class="step-item">
+          <span class="step-num">${i + 1}</span>
+          <span>${s}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderOverviewTable() {
+      const tbody = document.getElementById("overviewModuleTable");
+      tbody.innerHTML = MODULES.map(m => {
+        const done = m.concepts.filter((_, idx) => state.concepts[`${m.id}-${idx}`]).length;
+        const pCls = m.priority.toLowerCase();
+        const emoji = m.priority === "P0" ? "🔴" : m.priority === "P1" ? "🟠" : "🟢";
+        return `
+          <tr>
+            <td><strong>${m.id}</strong></td>
+            <td><strong>${m.title}</strong></td>
+            <td><span class="pill ${pCls}">${emoji} ${m.priority}</span></td>
+            <td>${m.time}</td>
+            <td>${done} / ${m.concepts.length}</td>
+            <td><button class="btn sm" onclick="jumpToModule('${m.id}')">学习 →</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.jumpToModule = function(id) {
+      currentModuleFilter = "all";
+      document.querySelectorAll("[data-mfilter]").forEach(c => c.classList.toggle("active", c.dataset.mfilter === "all"));
+      switchTab("modules");
+      renderModules();
+      setTimeout(() => {
+        const el = document.getElementById("mod-" + id);
+        if (el) {
+          el.classList.add("open");
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 60);
+    };
+
+    // ==================== ARCHITECTURE ====================
+    function renderArch() {
+      const flow = document.getElementById("archFlow");
+      flow.innerHTML = ARCH_NODES.map((n, i) => `
+        <div class="flow-row">
+          <button class="flow-node ${n.branch ? "branch" : ""} ${n.id === selectedArchId ? "selected" : ""}" data-arch="${n.id}">
+            ${i + 1}. ${n.title}
+            <small>${n.sub}</small>
+          </button>
+        </div>
+        ${i < ARCH_NODES.length - 1 ? '<div class="flow-arrow">↓</div>' : ''}
+      `).join("");
+
+      flow.querySelectorAll(".flow-node").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedArchId = btn.dataset.arch;
+          renderArch();
+        });
+      });
+
+      const cur = ARCH_NODES.find(x => x.id === selectedArchId) || ARCH_NODES[0];
+      document.getElementById("archDetail").innerHTML = `
+        <span class="pill primary">节点详情</span>
+        <h3 style="margin-top:8px;font-size:17px">${cur.title}</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:2px">${cur.sub}</p>
+        <div class="detail-row"><strong>输入 (Input)</strong>${cur.input}</div>
+        <div class="detail-row"><strong>输出 (Output)</strong>${cur.output}</div>
+        <div class="detail-row"><strong>负责人 (Owner)</strong>${cur.owner}</div>
+        <div class="detail-row"><strong>为什么需要这一步？</strong>${cur.why}</div>
+        <div class="detail-row" style="margin-top:12px;padding:10px;border-radius:8px;background:var(--surface-soft);border:1px solid var(--border)">
+          <strong>常见追问</strong>${cur.followup}
+        </div>
+      `;
+    }
+
+    // ==================== 12 MODULES ====================
+    function renderModules() {
+      const container = document.getElementById("modulesContainer");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = MODULES.filter(m => {
+        if (currentModuleFilter !== "all" && m.priority !== currentModuleFilter) return false;
+        if (!q) return true;
+        const hay = [
+          m.id, m.title, m.note,
+          ...m.concepts.flat(),
+          ...m.followups.flat()
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted)">没有找到匹配的模块或概念</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((m, idx) => {
+        const done = m.concepts.filter((_, ci) => state.concepts[`${m.id}-${ci}`]).length;
+        const pCls = m.priority.toLowerCase();
+        const emoji = m.priority === "P0" ? "🔴" : m.priority === "P1" ? "🟠" : "🟢";
+        const isOpen = q ? true : idx === 0;
+        return `
+          <div class="module-card ${isOpen ? "open" : ""}" id="mod-${m.id}">
+            <div class="module-head" onclick="toggleModule('${m.id}')">
+              <div class="module-head-left">
+                <span class="module-id">MODULE ${m.id}</span>
+                <span class="module-title">${m.title}</span>
+                <span class="pill ${pCls}">${emoji} ${m.priority}</span>
+              </div>
+              <div class="module-meta">
+                <span>⏱ ${m.time}</span>
+                <span>已学 ${done}/${m.concepts.length}</span>
+                <span class="chevron">▼</span>
+              </div>
+            </div>
+            <div class="module-body">
+              <div class="callout" style="margin-top:14px">${m.note}</div>
+              ${m.code ? `<pre class="code-block">${escapeHtml(m.code)}</pre>` : ""}
+
+              <div class="section-label">必学概念清单（勾选自动保存进度）</div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th style="width:240px">概念</th><th>掌握要求 / 项目映射</th></tr></thead>
+                  <tbody>
+                    ${m.concepts.map(([term, desc], ci) => {
+                      const key = `${m.id}-${ci}`;
+                      const checked = !!state.concepts[key];
+                      return `
+                        <tr>
+                          <td>
+                            <label class="concept-check ${checked ? "concept-done" : ""}">
+                              <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleConcept('${key}', this)" />
+                              <strong>${term}</strong>
+                            </label>
+                          </td>
+                          <td class="${checked ? "concept-done" : ""}">${desc}</td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="section-label">三层技术追问与回答锚点</div>
+              <div class="qa-chain">
+                ${m.followups.map(([layer, question, hint]) => `
+                  <div class="qa-layer">
+                    <div class="qa-layer-head">
+                      <span class="qa-tag">${layer}</span>
+                      <span>${question}</span>
+                    </div>
+                    <div class="qa-hint">💡 回答锚点：${hint}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    window.toggleModule = function(id) {
+      const el = document.getElementById("mod-" + id);
+      if (el) el.classList.toggle("open");
+    };
+
+    window.toggleConcept = function(key, cb) {
+      state.concepts[key] = cb.checked;
+      saveState();
+      const tr = cb.closest("tr");
+      if (tr) {
+        tr.querySelectorAll("label, td:last-child").forEach(el => el.classList.toggle("concept-done", cb.checked));
+      }
+      const modId = key.split("-")[0];
+      const mod = MODULES.find(x => x.id === modId);
+      if (mod) {
+        const done = mod.concepts.filter((_, ci) => state.concepts[`${mod.id}-${ci}`]).length;
+        const meta = document.querySelector(`#mod-${modId} .module-meta span:nth-child(2)`);
+        if (meta) meta.textContent = `已学 ${done}/${mod.concepts.length}`;
+      }
+      updateProgress();
+    };
+
+    document.querySelectorAll("[data-mfilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentModuleFilter = btn.dataset.mfilter;
+        document.querySelectorAll("[data-mfilter]").forEach(c => c.classList.toggle("active", c === btn));
+        renderModules();
+      });
+    });
+
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      document.querySelectorAll(".module-card").forEach(c => c.classList.add("open"));
+    });
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      document.querySelectorAll(".module-card").forEach(c => c.classList.remove("open"));
+    });
+
+    // ==================== LAB: BENCHMARK, COST, TVL ====================
+    let benchSort = "pass";
+    function renderBench() {
+      const rows = [...BENCH_DATA].sort((a, b) => {
+        if (benchSort === "pass") return b.pass - a.pass || a.p50 - b.p50;
+        if (benchSort === "p50") return a.p50 - b.p50;
+        return a.p95 - b.p95;
+      });
+      document.getElementById("benchBody").innerHTML = rows.map(r => {
+        const isDS = r.model.includes("DeepSeek");
+        return `
+          <tr style="${isDS ? "background:var(--primary-soft)" : ""}">
+            <td><strong>${r.model}</strong></td>
+            <td><span class="pill ${r.thinking === "开启" ? "p1" : "muted"}">${r.thinking}</span></td>
+            <td>
+              <div class="bar-inline">
+                <div class="bar-inline-track"><div class="bar-inline-fill" style="width:${r.pass}%"></div></div>
+                <strong>${r.pass}%</strong>
+              </div>
+            </td>
+            <td>
+              <div class="bar-inline">
+                <div class="bar-inline-track"><div class="bar-inline-fill ${r.p50 < 1.5 ? "fast" : ""}" style="width:${Math.min(100, (r.p50 / 5) * 100)}%"></div></div>
+                <span>${r.p50.toFixed(2)}s</span>
+              </div>
+            </td>
+            <td>
+              <div class="bar-inline">
+                <div class="bar-inline-track"><div class="bar-inline-fill ${r.p95 < 2 ? "fast" : r.p95 > 10 ? "slow" : ""}" style="width:${Math.min(100, (r.p95 / 15) * 100)}%"></div></div>
+                <span>${r.p95.toFixed(2)}s</span>
+              </div>
+            </td>
+            <td>${r.note}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+    document.getElementById("sortPass").addEventListener("click", () => { benchSort = "pass"; renderBench(); });
+    document.getElementById("sortP50").addEventListener("click", () => { benchSort = "p50"; renderBench(); });
+    document.getElementById("sortP95").addEventListener("click", () => { benchSort = "p95"; renderBench(); });
+
+    function renderFlaws() {
+      document.getElementById("benchFlaws").innerHTML = BENCH_FLAWS.map(f => `
+        <div style="padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-soft)">${f}</div>
+      `).join("");
+    }
+
+    function fmtYuan(n) {
+      return "¥" + n.toLocaleString("zh-CN", { maximumFractionDigits: n < 100 ? 2 : 0 });
+    }
+    function calcCost() {
+      const inTok = +document.getElementById("inTok").value;
+      const outTok = +document.getElementById("outTok").value;
+      const inPrice = +document.getElementById("inPrice").value;
+      const outPrice = +document.getElementById("outPrice").value;
+      const hitRate = +document.getElementById("hitRate").value / 100;
+      const cacheDisc = +document.getElementById("cacheDisc").value / 100;
+      const daily = +document.getElementById("dailyCalls").value;
+
+      document.getElementById("vInTok").textContent = inTok.toLocaleString();
+      document.getElementById("vOutTok").textContent = outTok.toLocaleString();
+      document.getElementById("vInPrice").textContent = inPrice.toFixed(2) + " 元";
+      document.getElementById("vOutPrice").textContent = outPrice.toFixed(2) + " 元";
+      document.getElementById("vHitRate").textContent = Math.round(hitRate * 100) + "%";
+      document.getElementById("vCacheDisc").textContent = Math.round(cacheDisc * 100) + "%";
+      document.getElementById("vDaily").textContent = daily >= 10000 ? (daily / 10000).toFixed(daily % 10000 === 0 ? 0 : 1) + " 万次" : daily.toLocaleString() + " 次";
+
+      const inCostBase = (inTok * inPrice) / 1e6;
+      const outCost = (outTok * outPrice) / 1e6;
+      const singleBase = inCostBase + outCost;
+      const inCostCache = inCostBase * ((1 - hitRate) + hitRate * cacheDisc);
+      const singleCache = inCostCache + outCost;
+
+      const c1kBase = singleBase * 1000;
+      const c1kCache = singleCache * 1000;
+      const savePct = c1kBase > 0 ? ((c1kBase - c1kCache) / c1kBase) * 100 : 0;
+
+      document.getElementById("c1kBase").textContent = fmtYuan(c1kBase);
+      document.getElementById("cBaseShare").textContent = `输入占比：${singleBase > 0 ? ((inCostBase / singleBase) * 100).toFixed(1) : 0}%`;
+      document.getElementById("c1kCache").textContent = fmtYuan(c1kCache);
+      document.getElementById("cSavePct").textContent = `降本率：${savePct.toFixed(1)}%`;
+      document.getElementById("cDayBase").textContent = `日均 ${fmtYuan(singleBase * daily)}`;
+      document.getElementById("cMonthBase").textContent = fmtYuan(singleBase * daily * 30);
+      document.getElementById("cMonthCache").textContent = fmtYuan(singleCache * daily * 30);
+      document.getElementById("cMonthSave").textContent = `月省 ${fmtYuan((singleBase - singleCache) * daily * 30)}`;
+    }
+    ["inTok", "outTok", "inPrice", "outPrice", "hitRate", "cacheDisc", "dailyCalls"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calcCost);
+    });
+    document.getElementById("resetCost").addEventListener("click", () => {
+      document.getElementById("inTok").value = 6600;
+      document.getElementById("outTok").value = 106;
+      document.getElementById("inPrice").value = 2;
+      document.getElementById("outPrice").value = 6;
+      document.getElementById("hitRate").value = 80;
+      document.getElementById("cacheDisc").value = 20;
+      document.getElementById("dailyCalls").value = 100000;
+      calcCost();
+    });
+
+    function tvlAnd(a, b) {
+      if (a === "false" || b === "false") return "false";
+      if (a === "true" && b === "true") return "true";
+      return "unknown";
+    }
+    function tvlOr(a, b) {
+      if (a === "true" || b === "true") return "true";
+      if (a === "false" && b === "false") return "false";
+      return "unknown";
+    }
+    const TVL_LABEL = { true: "真", unknown: "未知", false: "假" };
+    const TVL_COLOR = { true: "#16a34a", unknown: "#d97706", false: "#dc2626" };
+    function renderTVL() {
+      const aRes = tvlAnd(tvlState.a, tvlState.b);
+      const oRes = tvlOr(tvlState.a, tvlState.b);
+      const andEl = document.getElementById("tvlAnd");
+      const orEl = document.getElementById("tvlOr");
+      andEl.textContent = TVL_LABEL[aRes];
+      andEl.style.color = TVL_COLOR[aRes];
+      orEl.textContent = TVL_LABEL[oRes];
+      orEl.style.color = TVL_COLOR[oRes];
+    }
+    document.querySelectorAll(".tvl-btn-group").forEach(grp => {
+      const k = grp.dataset.tvl;
+      grp.querySelectorAll(".tvl-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          tvlState[k] = btn.dataset.val;
+          grp.querySelectorAll(".tvl-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderTVL();
+        });
+      });
+    });
+
+    // ==================== 7 RISKS ====================
+    function renderRisks() {
+      document.getElementById("risksContainer").innerHTML = RISKS.map((r, i) => `
+        <div class="risk-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong>风险 ${i + 1}：${r.title}</strong>
+            <span class="pill ${r.cls}">${r.level}</span>
+          </div>
+          <div class="risk-grid">
+            <div class="risk-col"><strong>简历原文关键词</strong>${r.title}</div>
+            <div class="risk-col"><strong>面试被质疑点</strong>${r.issue}</div>
+            <div class="risk-col" style="border-color:var(--primary)"><strong>推荐安全表述</strong>${r.safe}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== MOCK INTERVIEW ====================
+    function renderMock() {
+      const container = document.getElementById("mockContainer");
+      const q = searchQuery.trim().toLowerCase();
+
+      const list = MOCK_QUESTIONS.map((item, idx) => ({ ...item, idx })).filter(item => {
+        if (currentRoundFilter === "todo") {
+          if (state.ratings[item.idx] === "good") return false;
+        } else if (currentRoundFilter !== "all" && item.round !== currentRoundFilter) {
+          return false;
+        }
+        if (!q) return true;
+        return (item.q + " " + item.rName).toLowerCase().includes(q);
+      });
+
+      if (!list.length) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted)">该筛选下暂无题目</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const rate = state.ratings[item.idx] || "";
+        const draft = state.drafts[item.idx] || "";
+        return `
+          <div class="mock-card" id="mq-${item.idx}">
+            <div class="mock-head">
+              <div>
+                <span class="pill muted">${item.rName} · Q${item.idx + 1}</span>
+                <div class="mock-q">${item.q}</div>
+              </div>
+              <div class="rating-btns">
+                <button class="rate-btn ${rate === "bad" ? "active bad" : ""}" onclick="setRate(${item.idx}, 'bad')">不会</button>
+                <button class="rate-btn ${rate === "mid" ? "active mid" : ""}" onclick="setRate(${item.idx}, 'mid')">模糊</button>
+                <button class="rate-btn ${rate === "good" ? "active good" : ""}" onclick="setRate(${item.idx}, 'good')">稳了</button>
+                <button class="btn sm" onclick="toggleDraft(${item.idx})">✍️ 写草稿</button>
+              </div>
+            </div>
+            <textarea class="draft-area ${draft ? "open" : ""}" id="draft-${item.idx}" placeholder="写下你的结构化回答要点（自动保存到浏览器）..." oninput="saveDraft(${item.idx}, this.value)">${escapeHtml(draft)}</textarea>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.setRate = function(idx, val) {
+      state.ratings[idx] = state.ratings[idx] === val ? "" : val;
+      saveState();
+      renderMock();
+      updateProgress();
+    };
+    window.toggleDraft = function(idx) {
+      const el = document.getElementById("draft-" + idx);
+      if (el) {
+        el.classList.toggle("open");
+        if (el.classList.contains("open")) el.focus();
+      }
+    };
+    window.saveDraft = function(idx, val) {
+      state.drafts[idx] = val;
+      saveState();
+    };
+
+    document.querySelectorAll("[data-rfilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentRoundFilter = btn.dataset.rfilter;
+        document.querySelectorAll("[data-rfilter]").forEach(c => c.classList.toggle("active", c === btn));
+        renderMock();
+      });
+    });
+
+    document.getElementById("drawBtn").addEventListener("click", () => {
+      const pool = MOCK_QUESTIONS.map((item, idx) => ({ ...item, idx })).filter(x => state.ratings[x.idx] !== "good");
+      const src = pool.length ? pool : MOCK_QUESTIONS.map((item, idx) => ({ ...item, idx }));
+      const pick = src[Math.floor(Math.random() * src.length)];
+      document.getElementById("randRound").textContent = `🎲 ${pick.rName} · Q${pick.idx + 1}`;
+      document.getElementById("randQuestion").textContent = pick.q;
+    });
+
+    // Global search
+    document.getElementById("globalSearch").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderModules();
+      renderMock();
+      if (searchQuery.trim() && !document.getElementById("panel-modules").classList.contains("active") && !document.getElementById("panel-mock").classList.contains("active")) {
+        switchTab("modules");
+      }
+    });
+
+    // ==================== INIT ====================
+    function renderAll() {
+      renderStudySteps();
+      renderOverviewTable();
+      renderArch();
+      renderModules();
+      renderBench();
+      renderFlaws();
+      calcCost();
+      renderTVL();
+      renderRisks();
+      renderMock();
+      updateProgress();
+    }
+    renderAll();
+  </script>
+</body>
+</html>
